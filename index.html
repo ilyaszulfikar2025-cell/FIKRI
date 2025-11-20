@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Foto dengan Animasi</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column; /* Mengubah ke kolom untuk menempatkan teks di atas gambar */
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0; /* Latar belakang abu-abu muda */
+        }
+        .running-text {
+            font-size: 24px;
+            color: #333;
+            white-space: nowrap; /* Mencegah teks pindah baris */
+            animation: run 10s linear infinite; /* Animasi berjalan selama 10 detik, berulang */
+            margin-bottom: 20px; /* Jarak antara teks dan gambar */
+        }
+        @keyframes run {
+            0% {
+                transform: translateX(100vw); /* Mulai dari kanan layar */
+            }
+            100% {
+                transform: translateX(-100%); /* Bergerak ke kiri hingga keluar layar */
+            }
+        }
+        .popup-image {
+            animation: popup 1s ease-out; /* Durasi animasi 1 detik */
+        }
+        @keyframes popup {
+            0% {
+                transform: scale(0.1); /* Mulai dari kecil */
+                opacity: 0; /* Mulai transparan */
+            }
+            50% {
+                transform: scale(1.1); /* Sedikit membesar */
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(1); /* Ukuran normal */
+                opacity: 1; /* Sepenuhnya terlihat */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="running-text">"Selamat Idul Fitri 2025! Semoga kebahagiaan dan kedamaian selalu menyertai keluarga kita."</div>
+    <img src="IMG_20251119_112241_209.jpg" alt="Foto Anda" class="popup-image" style="max-width: 80%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+</body>
+</html>
